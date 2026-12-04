@@ -2,6 +2,7 @@
 import type { PlayerLayout } from "@/types/settings";
 import { useSettingsStore } from "@/stores/settings";
 import { useWindowControls } from "@/composables/useWindowControls";
+import { isMac } from "@/utils/config";
 import { useFullPlayer } from "../context";
 
 /** 可快速切换的播放器布局 */
@@ -16,6 +17,11 @@ const { t } = useI18n();
 const settings = useSettingsStore();
 const { immersive, onBarEnter, onBarLeave } = useFullPlayer();
 const { isFullscreen, toggleFullscreen } = useWindowControls();
+
+/** macOS 无边框模式下顶栏左侧为原生红绿灯让位（红绿灯右缘约 74px） */
+const macTrafficInset = computed(() =>
+  isMac && settings.system.system.borderlessWindow ? "pl-24" : "",
+);
 
 /** 布局弹层是否打开；打开期间顶栏保持可见 */
 const layoutPopoverOpen = ref(false);
@@ -38,7 +44,7 @@ const selectLayout = (layout: PlayerLayout): void => {
     @mouseenter="onBarEnter"
     @mouseleave="onBarLeave"
   >
-    <div class="app-no-drag flex items-center gap-2">
+    <div class="app-no-drag flex items-center gap-2" :class="macTrafficInset">
       <!-- 左侧内容 -->
       <slot name="left" />
     </div>
