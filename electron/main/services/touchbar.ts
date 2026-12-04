@@ -13,12 +13,7 @@
 import { TouchBar, type BrowserWindow } from "electron";
 import { sendToMain } from "@main/utils/broadcast";
 import { playerLog } from "@main/utils/logger";
-import {
-  snapshot,
-  onLyricChange,
-  onPositionSync,
-  onTrackChange,
-} from "@main/services/nowPlaying";
+import { snapshot, onLyricChange, onPositionSync, onTrackChange } from "@main/services/nowPlaying";
 import type { LyricLine } from "lyric-kit";
 
 /** 是否 macOS（TouchBar 仅在此平台存在） */
@@ -253,7 +248,9 @@ const render = (): void => {
     lastRenderedKey = "";
     rebuildTick = 0;
     rebuildTouchBar();
-    playerLog.info(`[touchbar] track-changed → id=${trackId} title=${snap.track?.title ?? ""} lyricLines=${snap.lyric.length}`);
+    playerLog.info(
+      `[touchbar] track-changed → id=${trackId} title=${snap.track?.title ?? ""} lyricLines=${snap.lyric.length}`,
+    );
   }
 
   // 播放/暂停按钮图标切换（仅在状态变化时刷新）

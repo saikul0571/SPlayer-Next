@@ -9,7 +9,16 @@ const mocks = vi.hoisted(() => ({
   createWindow: vi.fn(),
 }));
 
-vi.mock("electron", () => ({ shell: { openExternal: vi.fn() } }));
+vi.mock("electron", () => ({
+  shell: { openExternal: vi.fn() },
+  // utils/config 在模块加载期读取 app.isPackaged/getVersion/getName，需提供
+  app: {
+    isPackaged: true,
+    getPath: vi.fn(() => "/tmp/SPlayer-Next"),
+    getVersion: vi.fn(() => "0.0.0-test"),
+    getName: vi.fn(() => "SPlayer-Next"),
+  },
+}));
 vi.mock("@electron-toolkit/utils", () => ({ is: { dev: false } }));
 vi.mock("./create", () => ({ createWindow: mocks.createWindow }));
 vi.mock("@main/utils/logger", () => ({ coreLog: { error: vi.fn() } }));
@@ -18,6 +27,7 @@ vi.mock("@main/utils/powerBlocker", () => ({
   setPlayerExpanded: vi.fn(),
 }));
 vi.mock("@main/services/thumbar", () => ({ initThumbar: vi.fn() }));
+vi.mock("@main/services/touchbar", () => ({ initTouchBar: vi.fn(), destroyTouchBar: vi.fn() }));
 vi.mock("@main/services/thumbnail", () => ({ enableTaskbarThumbnail: vi.fn() }));
 vi.mock("@main/services/tray", () => ({ initTray: vi.fn() }));
 vi.mock("@main/store", () => ({
